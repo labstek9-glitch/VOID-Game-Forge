@@ -1,0 +1,46 @@
+// Integer-space broad-phase and chunk math. Units are chosen by the engine.
+// Inputs: each coordinate is in [-1e9, 1e9]; chunk size in [1, 1e9].
+// Using bounded positive distance avoids overflow in the squared-distance test.
+namespace forge_geometry
+
+pub fn chunk_index(x: i64, size: i64) -> i64 {
+    assert size > 0
+    assert size <= 1000000000
+    assert x >= -1000000000
+    assert x <= 1000000000
+    if x < 0 {
+        -((-x + size - 1) / size)
+    } else {
+        x / size
+    }
+}
+
+pub fn chunk_local(x: i64, size: i64) -> i64 {
+    x - chunk_index(x, size) * size
+}
+
+// Half-open intervals: touching edges are not overlap. Empty is never overlap.
+pub fn interval_overlap(lo_a: i64, hi_a: i64, lo_b: i64, hi_b: i64) -> bool {
+    lo_a < hi_a && lo_b < hi_b && lo_a < hi_b && lo_b < hi_a
+}
+
+pub fn aabb_overlap(ax0: i64, ay0: i64, az0: i64, ax1: i64, ay1: i64, az1: i64, bx0: i64, by0: i64, bz0: i64, bx1: i64, by1: i64, bz1: i64) -> bool {
+    interval_overlap(ax0, ax1, bx0, bx1) && interval_overlap(ay0, ay1, by0, by1) && interval_overlap(az0, az1, bz0, bz1)
+}
+
+// Grid-level LOD classification for camera-relative bounded x/y/z deltas.
+// At an exact boundary use the closer tier; invalid radii trap.
+pub fn lod_tier(dx: i64, dy: i64, dz: i64, near: i64, mid: i64) -> u8 {
+    assert dx >= -1000000000 && dx <= 1000000000
+    assert dy >= -1000000000 && dy <= 1000000000
+    assert dz >= -1000000000 && dz <= 1000000000
+    assert near >= 0 && mid >= near && mid <= 1000000000
+    let d2 = dx * dx + dy * dy + dz * dz
+    if d2 <= near * near {
+        0
+    } else if d2 <= mid * mid {
+        1
+    } else {
+        2
+    }
+}

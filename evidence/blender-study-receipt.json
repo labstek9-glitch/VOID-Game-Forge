@@ -1,0 +1,15 @@
+{
+  "seed": 26,
+  "width": 768,
+  "height": 432,
+  "samples": 64,
+  "lighting": "day",
+  "mesh_objects": 32,
+  "triangles": 58736,
+  "build_seconds": 0.663122057999999,
+  "render_seconds": 20.234401487000014,
+  "engine": "Cycles CPU",
+  "denoise_enabled": false,
+  "blender_version": "4.3.2",
+  "warning": "GLB geometry and basic material values only; procedural shader baking is a separate gate."
+}

@@ -1,0 +1,8 @@
+{
+  "checks": 41,
+  "rgba_sha256": "fc3fd335797eaf1d0e2fedbe38d29e177bbbd267a0a4d44f1918502fcf48c43b",
+  "covered": 1024,
+  "near_clip_shaded": 1430,
+  "alpha_discarded": 1024,
+  "node": "v24.24.0"
+}

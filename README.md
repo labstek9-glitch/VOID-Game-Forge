@@ -1,2 +1,73 @@
-# VOID-Game-Forge
-Open game development toolkit: CPU-first procedural worlds, asset QA, graphics workflows, Blood primitives and agent-friendly verification.
+# VOID Game Forge
+
+Open, portable game-development toolkit: CPU-first procedural worlds, graphics workflows, Blood primitives, asset verification, agent handoffs and evidence-driven improvement.
+
+This is the **V0.1 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
+
+## Quick start
+
+```sh
+git clone https://github.com/labstek9-glitch/VOID-Game-Forge.git
+cd VOID-Game-Forge
+python3 tools/doctor.py
+python3 tools/verify.py
+python3 forge.py terrain --seed 42 --cx -2 --cz 0 --cells 32 --output terrain.obj
+python3 forge.py seams --seed 42 --cx -2 --cz 0 --cells 32
+python3 forge.py benchmark --seed 9 --cx -1 --cz 2 --cells 64 --repeats 7
+```
+
+Python 3.12+ recommended. Node 20+ runs the migrated CPU-render/isosurface regression suites. To require them: `python3 tools/verify.py --node`.
+
+| Module | What you can use now |
+|---|---|
+| `forge.py` | Deterministic terrain grids, adjacent chunk seam tests, OBJ export, conservative plane culling, LOD hysteresis, metadata-only GLB check and exact-output benchmark |
+| `legacy/` | Generalized terrain isosurface extraction and reference CPU rasterizer, synthetic tests |
+| `blood/` | Blood signed chunk coordinates, interval/AABB checks and distance LOD with independent Python reference |
+| `tools/render_tiles.py` | Exact offline tile plans and integer sample budgets |
+| `examples/render_study.py` | Original procedural Blender geometry/materials, GLB export and real CPU render |
+| `adapters/godot/` | Playable streamed 3D terrain starter, movement/jump/orbit, engine smoke check |
+| `tools/intake_check.py` | Local review of staged contributions and ZIPs, hashes, provenance and common hazard checks |
+| `skills/game-forge/`, `AGENTS.md`, `CLAUDE.md` | Agent-compatible reproducible workflow and quality rules |
+
+## Blood setup (optional, verified pin)
+
+```sh
+python3 tools/blood_preflight.py --plan
+# Download the exact reviewed official archive; see docs/BLOOD.md.
+python3 tools/blood_preflight.py --install /path/to/the-pinned-archive
+python3 tools/verify.py --blood vm --node
+```
+
+Blood 0.0.28 was installed locally and its actual VM suite passed 6/6. Native requires a supported Clang/LLVM; the current host lacked it. No claim of native-speed superiority. Use the isolated install instructions in [Blood lane](docs/BLOOD.md).
+
+## Real game engine and renderer
+
+```sh
+godot --path adapters/godot
+godot --headless --path adapters/godot -- --smoke
+blender -b -t 4 --python examples/render_study.py -- --out build/study --width 768 --height 432 --samples 64
+python3 forge.py glb build/study/study.glb
+python3 tools/render_tiles.py --width 3840 --height 2160 --tile-width 960 --tile-height 540
+```
+
+WASD movement, Q/E orbit, space jump in Godot terrain demo. The demo deliberately uses simple art and a synchronous streaming baseline, not photorealism or measured device FPS. Blender example uses CPU Cycles; if Blender supports OpenImageDenoise you may choose `--denoise`. Procedural shader baking and full target engine validation remain separate tasks.
+
+## Graphics quality + reusable skills
+
+- [Graphics and asset pipeline](docs/GRAPHICS-QUALITY.md): physically scaled shapes, PBR material layers, grass/trees/rocks, character grounding, lighting, LOD, exports, 4K tile budget and visual gates.
+- [Engine and genre matrix](docs/ENGINE-MATRIX.md): Godot, Web, Roblox, Unity, Unreal, 2D, mobile and other targets with clear validation boundaries.
+- [Tool catalog](docs/TOOL-CATALOG.md): trusted upstream candidates and explicit installation admission.
+- [Measured evidence](evidence/README.md): exact reference workloads and limitations.
+- [Agent skill](skills/game-forge/SKILL.md) and [contributor guide](CONTRIBUTING.md): common workflow across Codex, Claude Code and other coding agents.
+
+## Initial evidence
+
+38 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain and 41 CPU rasterizer assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
+
+## Bring in Claude's existing work
+
+Use [Claude Import](docs/CLAUDE-IMPORT.md) to copy a complete export prompt into the active Claude Code project, produce a self-contained ZIP with tests and provenance, and review it with `tools/intake_check.py`. No GitHub connection needed in Claude. A scoped pull request can be made by the maintainer after review. Public project; never include credentials, private models or unlicensed assets.
+
+## License
+
+Original code and documentation deliberately included in this repository are MIT-licensed; see [LICENSE](LICENSE). Third-party tools are external dependencies under their respective licenses and are not bundled. Contributions are reviewed for rights and provenance before publication.

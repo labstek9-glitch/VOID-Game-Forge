@@ -1,0 +1,133 @@
+{
+  "checks": 60096,
+  "sphere": {
+    "chunks": 8,
+    "triangles": 3532,
+    "weldedEdges": 5298,
+    "seams": [
+      {
+        "edges": 24,
+        "shared": 25,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 24,
+        "shared": 25,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 22,
+        "shared": 23,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 17,
+        "shared": 18,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 15,
+        "shared": 16,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 17,
+        "shared": 18,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 15,
+        "shared": 16,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 22,
+        "shared": 23,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 15,
+        "shared": 16,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 15,
+        "shared": 16,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 22,
+        "shared": 23,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 22,
+        "shared": 23,
+        "maxPos": 9.53674295089968e-9,
+        "maxNormal": 0,
+        "maxUV": 0
+      }
+    ],
+    "maxRadialErrorCells": 0.06736918910945366,
+    "minNormalDot": 0.9999999525498217,
+    "ms": 50.28081900000001
+  },
+  "tunnel": {
+    "chunks": 3,
+    "triangles": 8018,
+    "seams": [
+      {
+        "edges": 44,
+        "shared": 44,
+        "maxPos": 0,
+        "maxNormal": 0,
+        "maxUV": 0
+      },
+      {
+        "edges": 42,
+        "shared": 42,
+        "maxPos": 0,
+        "maxNormal": 0,
+        "maxUV": 0
+      }
+    ],
+    "ms": 81.44442900000001
+  },
+  "plane": {
+    "cells": 512,
+    "samples": 1331,
+    "activeCells": 64,
+    "tetrahedra": 384,
+    "degenerateSkipped": 384,
+    "duplicatesSkipped": 0,
+    "zeroGradient": 0,
+    "vertices": 81,
+    "triangles": 128
+  },
+  "hashes": {
+    "sphere": "30330f075031ad7fb5fe89a5e93a5adc3d5c5c9b3d3ecbba3f028cdf863be4de",
+    "tunnel": "1515a476f6f6afd18166f5a3926d31d66b1c3371fea705fb6a5ac09080ac449a"
+  }
+}
