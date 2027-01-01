@@ -2,7 +2,7 @@
 
 Open, portable game-development toolkit: CPU-first procedural worlds, graphics workflows, Blood primitives, asset verification, agent handoffs and evidence-driven improvement.
 
-This is the **V0.2 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
+This is the **V0.3 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
 
 ## Quick start
 
@@ -76,7 +76,12 @@ Same composition and furniture anchors; the detail variant adds edge bevels, tex
 
 ## Initial evidence
 
-62 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain and 41 CPU rasterizer assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
+79 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain, 41 CPU rasterizer and 22 mesh topology assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
+
+## Historical recovery
+
+- [Archive recovery index](docs/HISTORY-INDEX.md): reviewed historical projects, engineering receipts and remaining migration boundaries.
+- New generic tools: [path sweep](tools/path_sweep.py), [UV density](tools/uv_density.py), [mesh topology](legacy/mesh-topology.mjs), [spatial pairs](tools/spatial_pairs.py). The spatial sweep measured 17.68× faster on one exact sparse synthetic fixture and slower on the dense fixture; [full results](docs/HISTORY-PERFORMANCE.md).
 
 ## Bring in Claude's existing work
 

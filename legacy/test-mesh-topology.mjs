@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {inspectMesh} from './mesh-topology.mjs';
+let p=[0,0,0, 1,0,0, 0,1,0, 0,0,1];
+const tetra=[0,2,1,0,1,3,0,3,2,1,2,3];
+let count=0;function check(v){assert.ok(v);count++}
+const r=inspectMesh({positions:p,indices:tetra},{requireClosed:true});
+check(r.status==='INCOMPLETE');check(r.checks.topology.status==='PASS');check(r.checks.topology.connectedComponents===1);
+const open=inspectMesh({positions:p,indices:[0,2,1]});check(open.status==='WARN');check(open.checks.topology.boundaries===3);
+check(inspectMesh({positions:p,indices:[0,2,1]},{requireClosed:true}).status==='FAIL');
+check(inspectMesh({positions:p,indices:[0,1,2,0,1,3] }).checks.topology.badWinding===1);
+check(inspectMesh({positions:p,indices:[0,1,2,0,1,3,0,1,2]}).checks.topology.nonManifold===1);
+check(inspectMesh({positions:p,indices:[0,1,9]}).checks.buffers.badIndices===1);
+check(inspectMesh({positions:p,indices:[0,1,1]}).checks.degeneracy.degenerate===1);
+check(inspectMesh({positions:[0,0,0,1,0,0,2,0,0],indices:[0,1,2]}).checks.degeneracy.zeroArea===1);
+check(inspectMesh({positions:new DataView(new ArrayBuffer(16)),indices:tetra}).status==='FAIL');
+check(inspectMesh({positions:p,indices:tetra},{maxTriangles:1}).issues.includes('triangleBudget'));
+check(inspectMesh({positions:p,indices:tetra},{maxTriangles:0}).status==='FAIL');
+check(inspectMesh({positions:p,indices:tetra,uvs:[0,0]}).checks.uvs.status==='FAIL');
+check(inspectMesh({positions:p,indices:tetra,joints:Array(16).fill(0),weights:Array(16).fill(.25),jointCount:NaN}).checks.skin.status==='FAIL');
+check(inspectMesh({positions:BigInt64Array.from(p.map(BigInt)),indices:tetra}).status==='FAIL');
+check(inspectMesh({positions:p.map(BigInt),indices:tetra}).status==='FAIL');
+check(inspectMesh({positions:p,indices:tetra,normals:Array(12).fill('1')}).checks.normals.status==='FAIL');
+check(inspectMesh({positions:p,indices:[0,1,2,0,2,1]},{requireClosed:true}).checks.topology.duplicateFaces===1);
+check(inspectMesh({positions:p,indices:tetra,joints:Array(16).fill(0),weights:Array(16).fill(1n)}).checks.skin.status==='FAIL');
+check(inspectMesh({positions:p,indices:tetra,normals:BigInt64Array.from(p.map(BigInt))}).checks.normals.status==='FAIL');
+console.log(`PASS ${count} mesh topology assertions`);

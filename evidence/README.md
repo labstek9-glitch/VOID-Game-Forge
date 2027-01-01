@@ -2,7 +2,7 @@
 
 Reproducible reference measurements on a Linux x86-64 development host, Python 3.12.16, Node v24.24.0, Blender 4.3.2 and Godot 4.8 stable. See actual raw timing samples in terrain-benchmark64.json. Timing includes computing the same complete grid seven times per implementation, interleaved with exact equality checks. Reference median 85.57 ms, cached median 13.99 ms, 6.115x isolated workload speedup for 4,225 vertices. No native-game FPS claim.
 
-- 62/62 Python core tests (terrain/culling/GLB, safe intake, tile plan, scene audit, profile geometry and texture diagnostics).
+- 62/79 Python core tests (terrain/culling/GLB, safe intake, tile plan, scene audit, profile geometry and texture diagnostics).
 - 7/7 Python Blood reference tests; 6/6 actual Blood VM tests, compiler check PASS and zero lint findings. Native path blocked by missing supported Clang; see docs/BLOOD.md.
 - 60,096 terrain isosurface assertions and 41 CPU rasterizer assertions. Synthetic inputs only; runtime browser/GPU unverified.
 - Godot actual headless scene smoke PASS: 204 seam points, 102 actual mesh seam values, negative chunks, teardown/reload; 25 active chunks, 289 vertices and 512 triangles per chunk. No rendered playback/FPS claim.
@@ -11,3 +11,7 @@ Reproducible reference measurements on a Linux x86-64 development host, Python 3
 - All scripts and tests author-created or reviewed/generalized from owner-authored game experiments. No upstream binaries or personal assets included.
 
 Raw measurements are illustrative of the tested host only. Reproduce on your hardware with the same inputs and record differences.
+
+## V0.3 historical recovery
+
+79 Python tests pass; the migrated mesh topology audit passes 22 fresh Node assertions, including invalid geometry, orientation and bounded input. The original spatial-pair module passes exact differential tests: sparse 512-box fixture 17.68× median improvement; dense fixture 0.637× (rejected). See [historical performance and raw trial timings](../docs/HISTORY-PERFORMANCE.md) and [scope of archive recovery](../docs/HISTORY-INDEX.md).

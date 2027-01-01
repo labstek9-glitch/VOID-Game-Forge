@@ -14,7 +14,7 @@ def main():
     p.add_argument("--godot",action="store_true",help="require Godot and execute actual headless scene test")
     a=p.parse_args()
     cmds=[[sys.executable,"-m","unittest","discover","-s","tests","-v"],[sys.executable,"blood/test_reference.py"]]
-    if shutil.which("node"): cmds += [["node","legacy/test-isosurface.mjs"],["node","legacy/test-software-renderer.mjs"]]
+    if shutil.which("node"): cmds += [["node","legacy/test-isosurface.mjs"],["node","legacy/test-software-renderer.mjs"],["node","legacy/test-mesh-topology.mjs"]]
     elif a.node: p.error("Node.js required but unavailable")
     else: print("SKIP Node.js: not installed",flush=True)
     if a.blood: cmds += [[sys.executable,"tools/blood_preflight.py","--test",a.blood]]
