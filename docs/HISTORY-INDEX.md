@@ -34,3 +34,7 @@ These are statements recorded in the original deliverables. They are not current
 5. Review and publish only an allowlisted, rights-cleared contribution; retain exact source/version receipt privately. Remaining archive candidates are pending triage, not silently marked complete.
 
 The current public modules represent the first focused recovery batches, not a full-year source mirror. External contributors may use the same process for other tools and styles.
+
+## Additional bounded recovery: animation tracks
+
+A separate saved studio package (937 members; ZIP integrity verified) and an earlier engineering learning log were reviewed. The original scalar-track implementation, camera evaluator, and fixed-point motion schedule informed a new independent [animation-track primitive](HISTORY-ANIMATION.md). Only generic original code and synthetic tests were added; no archival media or private projects were published. Eight new tests and 12,000 independently evaluated scalar samples passed.

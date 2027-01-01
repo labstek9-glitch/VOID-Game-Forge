@@ -33,6 +33,7 @@ Python 3.12+ recommended. Node 20+ runs the migrated CPU-render/isosurface regre
 | `tools/pine_geometry.py`, `tools/pine_quality.py` | Optional real needle-and-twig geometry, three LODs and approximate two-view quantitative checks |
 | `examples/pine_lookdev.py` | Editable Blender CPU pine close-up, layered materials and actual render receipts |
 | `tools/blender_gate.py` | Required local proof for 3D production: actual Blender audit and CPU render; optional exact-duplicate cleanup on a copy |
+| `tools/animation_track.py` | Seekable scalar animation tracks with exact knots, hold, smooth and settle easing; [validation](docs/HISTORY-ANIMATION.md) |
 | `tools/intake_check.py` | Local review of staged contributions and ZIPs, hashes, provenance and common hazard checks |
 | `skills/game-forge/`, `AGENTS.md`, `CLAUDE.md` | Agent-compatible reproducible workflow and quality rules |
 
