@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "target": "Linux x86_64 glibc CPython 3.12",
+  "scope": "Four optional exact versions; verified release hashes and wheel RECORD; no dependencies",
+  "wheels": [
+    {
+      "name": "ruff",
+      "version": "0.17.8",
+      "filename": "ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/b2/8c90754ea9ee2adb2b91b2fcf9f38f5e2ca85b8f71c9dbc41f0c01c2fccb/ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 10681754,
+      "sha256": "c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824",
+      "upstream_release": "https://pypi.org/project/ruff/0.17.8/",
+      "record_entries": 9,
+      "license_expression": "MIT",
+      "license_files": [
+        "ruff-0.17.8.dist-info/licenses/LICENSE"
+      ],
+      "pth_files": [],
+      "requires_dist": []
+    },
+    {
+      "name": "coverage",
+      "version": "7.18.1",
+      "filename": "coverage-7.18.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5e/c3/7e3d7d7fed276cf523ea096e863db8cda7b7ad11d041621cb7258ea69e6d/coverage-7.18.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "size_bytes": 267487,
+      "sha256": "a7932ac79214a137152d1512cf39c428d84be0c9310bbef7a1f9e52a4a05d049",
+      "upstream_release": "https://pypi.org/project/coverage/7.18.1/",
+      "record_entries": 62,
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "coverage-7.18.1.dist-info/licenses/LICENSE.txt",
+        "coverage-7.18.1.dist-info/licenses/NOTICE.txt"
+      ],
+      "pth_files": [
+        {
+          "filename": "a1_coverage.pth",
+          "sha256": "ef2ed06d19867ec669c09a804060666a9cd5e383af0a9d11aa2de79b77d448e8",
+          "review": "Conditional coverage process startup controlled by documented environment variables"
+        }
+      ],
+      "requires_dist": []
+    },
+    {
+      "name": "cmake",
+      "version": "4.5.2",
+      "filename": "cmake-4.5.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/fe/82/22f487c08968f1d3251f1afbe2dc2261f1bf3f92d99297f664868526a16c/cmake-4.5.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 31228275,
+      "sha256": "5e0d6b0a0e2a1feef1d9e6d5b902cc50778adffd5f1b0117981a50da08cb01cb",
+      "upstream_release": "https://pypi.org/project/cmake/4.5.2/",
+      "record_entries": 4300,
+      "license_expression": "Apache-2.0 AND BSD-3-Clause",
+      "license_files": [
+        "cmake/data/doc/cmake-4.5/LICENSE.rst",
+        "cmake/data/doc/cmake-4.5/cmcppdap/NOTICE",
+        "cmake/data/doc/cmake-4.5/cmcurl/COPYING",
+        "cmake/data/doc/cmake-4.5/cmlibarchive/COPYING",
+        "cmake/data/doc/cmake-4.5/cmliblzma/COPYING",
+        "cmake/data/doc/cmake-4.5/cmlibrhash/COPYING",
+        "cmake/data/doc/cmake-4.5/cmlibuv/LICENSE",
+        "cmake/data/doc/cmake-4.5/cmnghttp2/COPYING",
+        "cmake/data/doc/cmake-4.5/cmrapidhash/LICENSE",
+        "cmake/data/doc/cmake-4.5/cmzstd/LICENSE",
+        "cmake/data/share/cmake-4.5/Help/prop_tgt/SPDX_LICENSE.rst",
+        "cmake/data/share/cmake-4.5/Help/variable/CMAKE_PROJECT_SPDX_LICENSE.rst",
+        "cmake/data/share/cmake-4.5/Help/variable/PROJECT-NAME_SPDX_LICENSE.rst",
+        "cmake/data/share/cmake-4.5/Help/variable/PROJECT_SPDX_LICENSE.rst",
+        "cmake/data/share/cmake-4.5/Templates/CPack.GenericLicense.txt",
+        "cmake-4.5.2.dist-info/licenses/LICENSE_Apache_20",
+        "cmake-4.5.2.dist-info/licenses/cmake-licenses/CONTRIBUTORS.rst",
+        "cmake-4.5.2.dist-info/licenses/cmake-licenses/LICENSE.rst"
+      ],
+      "pth_files": [],
+      "requires_dist": []
+    },
+    {
+      "name": "ninja",
+      "version": "1.13.2",
+      "filename": "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/6e/53/ebfed7b689c338dd8ebeec9c0730c8d56821292f14e2536e5f3ef1a05744/ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 183365,
+      "sha256": "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c",
+      "upstream_release": "https://pypi.org/project/ninja/1.13.2/",
+      "record_entries": 12,
+      "license_expression": "Apache-2.0",
+      "license_files": [
+        "ninja-1.13.2.dist-info/licenses/LICENSE_Apache_20"
+      ],
+      "pth_files": [],
+      "requires_dist": []
+    }
+  ]
+}

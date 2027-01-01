@@ -10,3 +10,5 @@ This is a public, engine-agnostic toolkit; not a finished game engine or proprie
 - Do not install globally without explicit approval. Inspect dependencies and pin releases/hashes. Never commit API tokens, local environment data, private assets, model weights, personal photos, proprietary third-party content or conversation transcripts.
 - Keep art proofs separate from actual geometry and game screenshots. Do not claim 4K, photorealism, 60 FPS, universal support, or speed multipliers without actual evidence.
 - Use docs/CLAUDE-IMPORT.md to contribute external agent work with provenance and approval. Avoid unnecessary dependencies.
+
+For optional verification tooling, use `docs/DEV-TOOLS.md`; install only the reviewed platform lock with permission, using a project-local environment. The baseline test suite remains required.

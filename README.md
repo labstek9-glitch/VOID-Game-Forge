@@ -64,6 +64,7 @@ WASD movement, Q/E orbit, space jump in Godot terrain demo. The demo deliberatel
 - [Graphics and asset pipeline](docs/GRAPHICS-QUALITY.md): physically scaled shapes, PBR material layers, grass/trees/rocks, character grounding, lighting, LOD, exports, 4K tile budget and visual gates.
 - [Engine and genre matrix](docs/ENGINE-MATRIX.md): Godot, Web, Roblox, Unity, Unreal, 2D, mobile and other targets with clear validation boundaries.
 - [Tool catalog](docs/TOOL-CATALOG.md): trusted upstream candidates and explicit installation admission.
+- [Optional development tools](docs/DEV-TOOLS.md): isolated hash-locked Ruff, coverage, CMake and Ninja; tested setup and additional candidates.
 - [Measured evidence](evidence/README.md): exact reference workloads and limitations.
 - [Agent skill](skills/game-forge/SKILL.md) and [contributor guide](CONTRIBUTING.md): common workflow across Codex, Claude Code and other coding agents.
 
