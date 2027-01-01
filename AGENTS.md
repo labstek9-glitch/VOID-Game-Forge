@@ -2,7 +2,7 @@
 
 This is a public, engine-agnostic toolkit; not a finished game engine or proprietary asset pack.
 
-- Read README.md, docs/GRAPHICS-QUALITY.md, docs/BLOOD.md, and skills/game-forge/SKILL.md before changes.
+- Read README.md, docs/GRAPHICS-QUALITY.md, docs/BLOOD.md, and skills/game-forge/SKILL.md before changes. For a visual improvement request, read docs/EXISTING-GAME-UPGRADE.md and skills/visual-upgrade/SKILL.md, then choose only the relevant lanes.
 - Use one worktree/branch or local staging directory per contributor. Independent reviewers must not modify the implementation they review.
 - Preserve existing engine, existing world/gameplay, and the chosen visual style. Do not force procedural generation, photorealism, or Game Forge rendering into the user’s game; use only relevant capabilities. Preserve baseline assets before modifying anything. Do not silently replace quality assets or change gameplay during visual work.
 - Prefer deterministic, portable, bounded code; Blood when installed and proven for the kernel; use the fastest correct implementation after measurement. The portable reference stays.

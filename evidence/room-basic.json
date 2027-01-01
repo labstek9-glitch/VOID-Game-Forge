@@ -1,0 +1,22 @@
+{
+  "tier": "basic",
+  "lighting": "day",
+  "camera": [
+    -3.6,
+    -4.2,
+    2.2
+  ],
+  "room_dimensions_m": [
+    4.8,
+    3.8,
+    2.7
+  ],
+  "width": 640,
+  "height": 480,
+  "samples": 32,
+  "mesh_objects": 17,
+  "build_seconds": 0.20931993600004262,
+  "render_seconds": 6.909950643999991,
+  "blender": "4.3.2",
+  "scope": "original room study; not a quality rating, frame-time test or automated upgrade"
+}

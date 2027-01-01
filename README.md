@@ -2,7 +2,7 @@
 
 Open, portable game-development toolkit: CPU-first procedural worlds, graphics workflows, Blood primitives, asset verification, agent handoffs and evidence-driven improvement.
 
-This is the **V0.1 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
+This is the **V0.2 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
 
 ## Quick start
 
@@ -26,6 +26,10 @@ Python 3.12+ recommended. Node 20+ runs the migrated CPU-render/isosurface regre
 | `tools/render_tiles.py` | Exact offline tile plans and integer sample budgets |
 | `examples/render_study.py` | Original procedural Blender geometry/materials, GLB export and real CPU render |
 | `adapters/godot/` | Playable streamed 3D terrain starter, movement/jump/orbit, engine smoke check |
+| `tools/scene_audit.py` | Optional hand-authored scene layout/clearance/floor-contact audit using declared metre AABBs |
+| `tools/texture_quality.py` | Read-only texture boundary/tiling diagnostics, optional PNG support |
+| `tools/prop_geometry.py` | Profile-based prop mesh tool, welded poles, UV seams, OBJ |
+| `examples/room_lookdev.py` | Matched-camera authored room basic/detail render study |
 | `tools/intake_check.py` | Local review of staged contributions and ZIPs, hashes, provenance and common hazard checks |
 | `skills/game-forge/`, `AGENTS.md`, `CLAUDE.md` | Agent-compatible reproducible workflow and quality rules |
 
@@ -54,15 +58,24 @@ WASD movement, Q/E orbit, space jump in Godot terrain demo. The demo deliberatel
 
 ## Graphics quality + reusable skills
 
+- [Existing-game visual upgrades](docs/EXISTING-GAME-UPGRADE.md): style-neutral asset-by-asset workflow, no forced generation.
+- [Visual upgrade skill](skills/visual-upgrade/SKILL.md): opt-in specialist workflow.
+- [Texture diagnostics](docs/TEXTURE-QUALITY.md) and [profile geometry](docs/PROP-GEOMETRY.md).
 - [Graphics and asset pipeline](docs/GRAPHICS-QUALITY.md): physically scaled shapes, PBR material layers, grass/trees/rocks, character grounding, lighting, LOD, exports, 4K tile budget and visual gates.
 - [Engine and genre matrix](docs/ENGINE-MATRIX.md): Godot, Web, Roblox, Unity, Unreal, 2D, mobile and other targets with clear validation boundaries.
 - [Tool catalog](docs/TOOL-CATALOG.md): trusted upstream candidates and explicit installation admission.
 - [Measured evidence](evidence/README.md): exact reference workloads and limitations.
 - [Agent skill](skills/game-forge/SKILL.md) and [contributor guide](CONTRIBUTING.md): common workflow across Codex, Claude Code and other coding agents.
 
+## Existing-game look development
+
+![Original authored room basic versus detail study](evidence/room-comparison.jpg)
+
+Same composition and furniture anchors; the detail variant adds edge bevels, textile relief, plank joints, small props, frame and drawer pull geometry and a warm supplemental light. This is a stylized illustrative 3D study, not photoreal or automatic improvement of an arbitrary scene.
+
 ## Initial evidence
 
-38 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain and 41 CPU rasterizer assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
+62 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain and 41 CPU rasterizer assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
 
 ## Bring in Claude's existing work
 
