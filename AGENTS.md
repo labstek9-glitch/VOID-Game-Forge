@@ -12,3 +12,5 @@ This is a public, engine-agnostic toolkit; not a finished game engine or proprie
 - Use docs/CLAUDE-IMPORT.md to contribute external agent work with provenance and approval. Avoid unnecessary dependencies.
 
 For optional verification tooling, use `docs/DEV-TOOLS.md`; install only the reviewed platform lock with permission, using a project-local environment. The baseline test suite remains required.
+
+For a supplied reference and high first-pass quality, read docs/FIRST-PASS-QUALITY.md and skills/reference-to-asset/SKILL.md. Produce editable assets, preserve physical scale, and run independent visual checks before presenting the result. Report HOLD when the actual render misses the reference.

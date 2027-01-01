@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "scope": "original authored pine study; no input photo embedded, no photo identity or game FPS claim",
+  "seed": 25,
+  "width": 960,
+  "height": 648,
+  "samples": 64,
+  "device": "CPU",
+  "denoise": false,
+  "alternate": false,
+  "setup_seconds": 4.1382541360000005,
+  "render_wall_seconds": 34.08438586099999,
+  "limbs": [
+    {
+      "name": "Foreground limb 01",
+      "lod": "hero",
+      "length_m": 1.896391256385803,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 02",
+      "lod": "hero",
+      "length_m": 1.8174157854519402,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 03",
+      "lod": "hero",
+      "length_m": 1.8235678420270502,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 04",
+      "lod": "hero",
+      "length_m": 1.7057549945438655,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 05",
+      "lod": "hero",
+      "length_m": 1.3535877665440639,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 06",
+      "lod": "hero",
+      "length_m": 1.1187493197118366,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 07",
+      "lod": "hero",
+      "length_m": 1.1936917536690854,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 08",
+      "lod": "hero",
+      "length_m": 1.1465164757642279,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 09",
+      "lod": "hero",
+      "length_m": 1.1392980002448907,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Foreground limb 10",
+      "lod": "hero",
+      "length_m": 1.1589650885041496,
+      "fascicles": 720,
+      "needles": 1440,
+      "triangles": 47736
+    },
+    {
+      "name": "Background limb 01",
+      "lod": "mid",
+      "length_m": 1.015468974233034,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 02",
+      "lod": "mid",
+      "length_m": 0.8225210998062216,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 03",
+      "lod": "mid",
+      "length_m": 0.7128699802649288,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 04",
+      "lod": "mid",
+      "length_m": 0.8590924784788407,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 05",
+      "lod": "mid",
+      "length_m": 0.4731625316333405,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 06",
+      "lod": "mid",
+      "length_m": 0.7865188385360318,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 07",
+      "lod": "mid",
+      "length_m": 0.9320740341413422,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 08",
+      "lod": "mid",
+      "length_m": 0.7602324167300261,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 09",
+      "lod": "mid",
+      "length_m": 0.7860510884330396,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    },
+    {
+      "name": "Background limb 10",
+      "lod": "mid",
+      "length_m": 0.5469239387583614,
+      "fascicles": 230,
+      "needles": 460,
+      "triangles": 10408
+    }
+  ],
+  "needles": 19000,
+  "fascicles": 9500,
+  "triangles": 590944,
+  "blender_version": "4.3.2"
+}

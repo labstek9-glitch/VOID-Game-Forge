@@ -1,0 +1,564 @@
+{
+  "scope": "actual generated needle centreline capsules; not rendered geometry coverage or device FPS",
+  "seed": 25,
+  "length_m": 1.4,
+  "views": {
+    "Y": {
+      "mid": {
+        "current": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5336324750789846,
+              -0.5007475180222526,
+              -0.01761021011059003
+            ],
+            "max": [
+              1.809998533335364,
+              0.47835617771027483,
+              0.4102153267132543
+            ],
+            "size": [
+              1.2763660582563796,
+              0.9791036957325274,
+              0.42782553682384433
+            ]
+          },
+          "feature_count": 360,
+          "reported_triangle_count": 8408,
+          "asset_proxy_bounds_volume_m3": 0.5346513164805463,
+          "features_per_asset_proxy_bounds_m3": 673.3360395888951,
+          "by_kind": {
+            "needle": {
+              "count": 360,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11509761280254843,
+                "p90": 0.14486786998202933,
+                "p99": 0.16320384599379242,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.000648448464180084,
+                "median": 0.0008167131203813303,
+                "p90": 0.0009426631369011567,
+                "p99": 0.0009688673787844072,
+                "max": 0.0009716855340961806
+              },
+              "features_per_asset_proxy_bounds_m3": 673.3360395888951
+            }
+          }
+        },
+        "current_projection": {
+          "axis": "Y",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.024385742937448402,
+            1.7912290289187283,
+            0.4316265693323238
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 341,
+          "coverage_fraction": 0.083251953125,
+          "multi_layer_samples": 58,
+          "multi_layer_fraction_of_covered": 0.17008797653958943,
+          "max_proxy_layers": 3,
+          "sample_checks": 12246,
+          "clipped_feature_ids": [
+            "needle-0338"
+          ],
+          "clipped_features": 1
+        },
+        "reference": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5248967731413338,
+              -0.5163077648198295,
+              -0.024385742937448402
+            ],
+            "max": [
+              1.7912290289187283,
+              0.46665815872860616,
+              0.4316265693323238
+            ],
+            "size": [
+              1.2663322557773946,
+              0.9829659235484357,
+              0.4560123122697722
+            ]
+          },
+          "feature_count": 720,
+          "reported_triangle_count": 24696,
+          "asset_proxy_bounds_volume_m3": 0.5676265494644865,
+          "features_per_asset_proxy_bounds_m3": 1268.4396117117258,
+          "by_kind": {
+            "needle": {
+              "count": 720,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11714678553167693,
+                "p90": 0.14644146885976514,
+                "p99": 0.1628049635537288,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.00048033219568895103,
+                "median": 0.0006066347874838709,
+                "p90": 0.0006998927278614703,
+                "p99": 0.0007180239616318998,
+                "max": 0.0007199721244720569
+              },
+              "features_per_asset_proxy_bounds_m3": 1268.4396117117258
+            }
+          }
+        },
+        "reference_projection": {
+          "axis": "Y",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.024385742937448402,
+            1.7912290289187283,
+            0.4316265693323238
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 452,
+          "coverage_fraction": 0.1103515625,
+          "multi_layer_samples": 96,
+          "multi_layer_fraction_of_covered": 0.21238938053097345,
+          "max_proxy_layers": 6,
+          "sample_checks": 24468,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "coverage_delta": -0.027099609375,
+        "absolute_relative_extent_delta_xyz": [
+          0.007923514885771666,
+          0.0039291573831633135,
+          0.061811435102771616
+        ],
+        "feature_count_fraction_of_reference": 0.5,
+        "reported_triangle_count_fraction_of_reference": 0.34045999352121803,
+        "guards_passed": true,
+        "guard_failures": [],
+        "scope": "Authored capsule proxy metrics and sampled orthographic coverage only; triangle count is supplied metadata, density uses whole proxy AABB (not local density); no actual mesh/render/occlusion/perceptual or FPS guarantee."
+      },
+      "far": {
+        "current": {
+          "proxy_bounds_m": {
+            "min": [
+              0.552861807439141,
+              -0.4704454869400251,
+              -0.016155902454032162
+            ],
+            "max": [
+              1.7361717644719783,
+              0.4556495915560746,
+              0.3868214879043441
+            ],
+            "size": [
+              1.1833099570328374,
+              0.9260950784960997,
+              0.40297739035837626
+            ]
+          },
+          "feature_count": 168,
+          "reported_triangle_count": 3336,
+          "asset_proxy_bounds_volume_m3": 0.44160580665407895,
+          "features_per_asset_proxy_bounds_m3": 380.4297802895483,
+          "by_kind": {
+            "needle": {
+              "count": 168,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.10973866490517878,
+                "p90": 0.14622562973480469,
+                "p99": 0.16814690824527542,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.0010086976109467973,
+                "median": 0.0012699610345004333,
+                "p90": 0.0014660700201896042,
+                "p99": 0.0015078503194269897,
+                "max": 0.001511510830816281
+              },
+              "features_per_asset_proxy_bounds_m3": 380.4297802895483
+            }
+          }
+        },
+        "current_projection": {
+          "axis": "Y",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.024385742937448402,
+            1.7912290289187283,
+            0.4316265693323238
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 244,
+          "coverage_fraction": 0.0595703125,
+          "multi_layer_samples": 26,
+          "multi_layer_fraction_of_covered": 0.10655737704918032,
+          "max_proxy_layers": 3,
+          "sample_checks": 5618,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "reference": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5248967731413338,
+              -0.5163077648198295,
+              -0.024385742937448402
+            ],
+            "max": [
+              1.7912290289187283,
+              0.46665815872860616,
+              0.4316265693323238
+            ],
+            "size": [
+              1.2663322557773946,
+              0.9829659235484357,
+              0.4560123122697722
+            ]
+          },
+          "feature_count": 720,
+          "reported_triangle_count": 24696,
+          "asset_proxy_bounds_volume_m3": 0.5676265494644865,
+          "features_per_asset_proxy_bounds_m3": 1268.4396117117258,
+          "by_kind": {
+            "needle": {
+              "count": 720,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11714678553167693,
+                "p90": 0.14644146885976514,
+                "p99": 0.1628049635537288,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.00048033219568895103,
+                "median": 0.0006066347874838709,
+                "p90": 0.0006998927278614703,
+                "p99": 0.0007180239616318998,
+                "max": 0.0007199721244720569
+              },
+              "features_per_asset_proxy_bounds_m3": 1268.4396117117258
+            }
+          }
+        },
+        "reference_projection": {
+          "axis": "Y",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.024385742937448402,
+            1.7912290289187283,
+            0.4316265693323238
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 452,
+          "coverage_fraction": 0.1103515625,
+          "multi_layer_samples": 96,
+          "multi_layer_fraction_of_covered": 0.21238938053097345,
+          "max_proxy_layers": 6,
+          "sample_checks": 24468,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "coverage_delta": -0.05078125,
+        "absolute_relative_extent_delta_xyz": [
+          0.06556122878950935,
+          0.057856374966729615,
+          0.11630151310480627
+        ],
+        "feature_count_fraction_of_reference": 0.23333333333333334,
+        "reported_triangle_count_fraction_of_reference": 0.13508260447035958,
+        "guards_passed": true,
+        "guard_failures": [],
+        "scope": "Authored capsule proxy metrics and sampled orthographic coverage only; triangle count is supplied metadata, density uses whole proxy AABB (not local density); no actual mesh/render/occlusion/perceptual or FPS guarantee."
+      }
+    },
+    "Z": {
+      "mid": {
+        "current": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5336324750789846,
+              -0.5007475180222526,
+              -0.01761021011059003
+            ],
+            "max": [
+              1.809998533335364,
+              0.47835617771027483,
+              0.4102153267132543
+            ],
+            "size": [
+              1.2763660582563796,
+              0.9791036957325274,
+              0.42782553682384433
+            ]
+          },
+          "feature_count": 360,
+          "reported_triangle_count": 8408,
+          "asset_proxy_bounds_volume_m3": 0.5346513164805463,
+          "features_per_asset_proxy_bounds_m3": 673.3360395888951,
+          "by_kind": {
+            "needle": {
+              "count": 360,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11509761280254843,
+                "p90": 0.14486786998202933,
+                "p99": 0.16320384599379242,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.000648448464180084,
+                "median": 0.0008167131203813303,
+                "p90": 0.0009426631369011567,
+                "p99": 0.0009688673787844072,
+                "max": 0.0009716855340961806
+              },
+              "features_per_asset_proxy_bounds_m3": 673.3360395888951
+            }
+          }
+        },
+        "current_projection": {
+          "axis": "Z",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.5163077648198295,
+            1.7912290289187283,
+            0.46665815872860616
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 174,
+          "coverage_fraction": 0.04248046875,
+          "multi_layer_samples": 17,
+          "multi_layer_fraction_of_covered": 0.09770114942528736,
+          "max_proxy_layers": 3,
+          "sample_checks": 6581,
+          "clipped_feature_ids": [
+            "needle-0299",
+            "needle-0338"
+          ],
+          "clipped_features": 2
+        },
+        "reference": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5248967731413338,
+              -0.5163077648198295,
+              -0.024385742937448402
+            ],
+            "max": [
+              1.7912290289187283,
+              0.46665815872860616,
+              0.4316265693323238
+            ],
+            "size": [
+              1.2663322557773946,
+              0.9829659235484357,
+              0.4560123122697722
+            ]
+          },
+          "feature_count": 720,
+          "reported_triangle_count": 24696,
+          "asset_proxy_bounds_volume_m3": 0.5676265494644865,
+          "features_per_asset_proxy_bounds_m3": 1268.4396117117258,
+          "by_kind": {
+            "needle": {
+              "count": 720,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11714678553167693,
+                "p90": 0.14644146885976514,
+                "p99": 0.1628049635537288,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.00048033219568895103,
+                "median": 0.0006066347874838709,
+                "p90": 0.0006998927278614703,
+                "p99": 0.0007180239616318998,
+                "max": 0.0007199721244720569
+              },
+              "features_per_asset_proxy_bounds_m3": 1268.4396117117258
+            }
+          }
+        },
+        "reference_projection": {
+          "axis": "Z",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.5163077648198295,
+            1.7912290289187283,
+            0.46665815872860616
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 270,
+          "coverage_fraction": 0.06591796875,
+          "multi_layer_samples": 23,
+          "multi_layer_fraction_of_covered": 0.08518518518518518,
+          "max_proxy_layers": 3,
+          "sample_checks": 13144,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "coverage_delta": -0.0234375,
+        "absolute_relative_extent_delta_xyz": [
+          0.007923514885771666,
+          0.0039291573831633135,
+          0.061811435102771616
+        ],
+        "feature_count_fraction_of_reference": 0.5,
+        "reported_triangle_count_fraction_of_reference": 0.34045999352121803,
+        "guards_passed": true,
+        "guard_failures": [],
+        "scope": "Authored capsule proxy metrics and sampled orthographic coverage only; triangle count is supplied metadata, density uses whole proxy AABB (not local density); no actual mesh/render/occlusion/perceptual or FPS guarantee."
+      },
+      "far": {
+        "current": {
+          "proxy_bounds_m": {
+            "min": [
+              0.552861807439141,
+              -0.4704454869400251,
+              -0.016155902454032162
+            ],
+            "max": [
+              1.7361717644719783,
+              0.4556495915560746,
+              0.3868214879043441
+            ],
+            "size": [
+              1.1833099570328374,
+              0.9260950784960997,
+              0.40297739035837626
+            ]
+          },
+          "feature_count": 168,
+          "reported_triangle_count": 3336,
+          "asset_proxy_bounds_volume_m3": 0.44160580665407895,
+          "features_per_asset_proxy_bounds_m3": 380.4297802895483,
+          "by_kind": {
+            "needle": {
+              "count": 168,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.10973866490517878,
+                "p90": 0.14622562973480469,
+                "p99": 0.16814690824527542,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.0010086976109467973,
+                "median": 0.0012699610345004333,
+                "p90": 0.0014660700201896042,
+                "p99": 0.0015078503194269897,
+                "max": 0.001511510830816281
+              },
+              "features_per_asset_proxy_bounds_m3": 380.4297802895483
+            }
+          }
+        },
+        "current_projection": {
+          "axis": "Z",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.5163077648198295,
+            1.7912290289187283,
+            0.46665815872860616
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 112,
+          "coverage_fraction": 0.02734375,
+          "multi_layer_samples": 15,
+          "multi_layer_fraction_of_covered": 0.13392857142857142,
+          "max_proxy_layers": 2,
+          "sample_checks": 3066,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "reference": {
+          "proxy_bounds_m": {
+            "min": [
+              0.5248967731413338,
+              -0.5163077648198295,
+              -0.024385742937448402
+            ],
+            "max": [
+              1.7912290289187283,
+              0.46665815872860616,
+              0.4316265693323238
+            ],
+            "size": [
+              1.2663322557773946,
+              0.9829659235484357,
+              0.4560123122697722
+            ]
+          },
+          "feature_count": 720,
+          "reported_triangle_count": 24696,
+          "asset_proxy_bounds_volume_m3": 0.5676265494644865,
+          "features_per_asset_proxy_bounds_m3": 1268.4396117117258,
+          "by_kind": {
+            "needle": {
+              "count": 720,
+              "length_m": {
+                "min": 0.07167027405673454,
+                "median": 0.11714678553167693,
+                "p90": 0.14644146885976514,
+                "p99": 0.1628049635537288,
+                "max": 0.17433831464407432
+              },
+              "radius_m": {
+                "min": 0.00048033219568895103,
+                "median": 0.0006066347874838709,
+                "p90": 0.0006998927278614703,
+                "p99": 0.0007180239616318998,
+                "max": 0.0007199721244720569
+              },
+              "features_per_asset_proxy_bounds_m3": 1268.4396117117258
+            }
+          }
+        },
+        "reference_projection": {
+          "axis": "Z",
+          "frame_uv_m": [
+            0.5248967731413338,
+            -0.5163077648198295,
+            1.7912290289187283,
+            0.46665815872860616
+          ],
+          "samples": 4096,
+          "resolution": 64,
+          "covered_samples": 270,
+          "coverage_fraction": 0.06591796875,
+          "multi_layer_samples": 23,
+          "multi_layer_fraction_of_covered": 0.08518518518518518,
+          "max_proxy_layers": 3,
+          "sample_checks": 13144,
+          "clipped_feature_ids": [],
+          "clipped_features": 0
+        },
+        "coverage_delta": -0.03857421875,
+        "absolute_relative_extent_delta_xyz": [
+          0.06556122878950935,
+          0.057856374966729615,
+          0.11630151310480627
+        ],
+        "feature_count_fraction_of_reference": 0.23333333333333334,
+        "reported_triangle_count_fraction_of_reference": 0.13508260447035958,
+        "guards_passed": true,
+        "guard_failures": [],
+        "scope": "Authored capsule proxy metrics and sampled orthographic coverage only; triangle count is supplied metadata, density uses whole proxy AABB (not local density); no actual mesh/render/occlusion/perceptual or FPS guarantee."
+      }
+    }
+  }
+}

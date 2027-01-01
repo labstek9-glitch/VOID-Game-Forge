@@ -2,7 +2,7 @@
 
 Open, portable game-development toolkit: CPU-first procedural worlds, graphics workflows, Blood primitives, asset verification, agent handoffs and evidence-driven improvement.
 
-This is the **V0.3 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
+This is the **V0.4 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
 
 ## Quick start
 
@@ -30,6 +30,8 @@ Python 3.12+ recommended. Node 20+ runs the migrated CPU-render/isosurface regre
 | `tools/texture_quality.py` | Read-only texture boundary/tiling diagnostics, optional PNG support |
 | `tools/prop_geometry.py` | Profile-based prop mesh tool, welded poles, UV seams, OBJ |
 | `examples/room_lookdev.py` | Matched-camera authored room basic/detail render study |
+| `tools/pine_geometry.py`, `tools/pine_quality.py` | Optional real needle-and-twig geometry, three LODs and approximate two-view quantitative checks |
+| `examples/pine_lookdev.py` | Editable Blender CPU pine close-up, layered materials and actual render receipts |
 | `tools/intake_check.py` | Local review of staged contributions and ZIPs, hashes, provenance and common hazard checks |
 | `skills/game-forge/`, `AGENTS.md`, `CLAUDE.md` | Agent-compatible reproducible workflow and quality rules |
 
@@ -57,6 +59,9 @@ python3 tools/render_tiles.py --width 3840 --height 2160 --tile-width 960 --tile
 WASD movement, Q/E orbit, space jump in Godot terrain demo. The demo deliberately uses simple art and a synchronous streaming baseline, not photorealism or measured device FPS. Blender example uses CPU Cycles; if Blender supports OpenImageDenoise you may choose `--denoise`. Procedural shader baking and full target engine validation remain separate tasks.
 
 ## Graphics quality + reusable skills
+
+- [Reference-to-asset first-pass workflow](docs/FIRST-PASS-QUALITY.md) and [agent skill](skills/reference-to-asset/SKILL.md): one brief, internal iteration, independent render checks; no guarantee of photo parity.
+- [Pine lookdev](docs/PINE-LOOKDEV.md), [Blood pine layout](docs/BLOOD-PINE.md): optional reusable tree detail lane, not a requirement for any game.
 
 - [Existing-game visual upgrades](docs/EXISTING-GAME-UPGRADE.md): style-neutral asset-by-asset workflow, no forced generation.
 - [Visual upgrade skill](skills/visual-upgrade/SKILL.md): opt-in specialist workflow.

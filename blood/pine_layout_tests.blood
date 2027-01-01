@@ -1,0 +1,111 @@
+namespace forge_geometry
+
+priv fn pine_dist(a: PinePoint, b: PinePoint) -> f64 {
+    let dx = a.x - b.x
+    let dy = a.y - b.y
+    let dz = a.z - b.z
+    std.f64.sqrt(dx * dx + dy * dy + dz * dz)
+}
+priv fn pine_radial(p: PinePoint) -> f64 { std.f64.sqrt(p.x * p.x + p.y * p.y) }
+priv fn pine_close(x: f64, y: f64) -> bool { x - y < 0.000000001 && y - x < 0.000000001 }
+
+test "pine attachment, length, curvature and deterministic slots" {
+    for se in 0..8 {
+        let seed = se
+        let previous: f64 = -1.0
+        for i in 0..201 {
+            let index = i
+            let n = pine_needle(seed, index, 201, 0.16, 0.002, 0.047)
+            let q = pine_needle(seed, index, 201, 0.16, 0.002, 0.047)
+            assert pine_close(n.root.x, q.root.x) && pine_close(n.tip.z, q.tip.z)
+            assert n.root.z > previous
+            previous = n.root.z
+            let slot_min = index.to_f64() / 201.0 * 0.16
+            let slot_max = (index.to_f64() + 1.0) / 201.0 * 0.16
+            assert n.root.z > slot_min && n.root.z < slot_max
+            assert pine_close(pine_radial(n.root), 0.002 * (1.0 - 0.7 * n.root.z / 0.16))
+            let chord = pine_dist(n.root, n.tip)
+            let path = pine_dist(n.root, n.bend) + pine_dist(n.bend, n.tip)
+            assert chord >= 0.047 * 0.7 && chord <= 0.047
+            assert path > chord && path < chord * 1.05
+            assert pine_radial(n.root) < pine_radial(n.bend) && pine_radial(n.bend) < pine_radial(n.tip)
+            assert n.root.z < n.bend.z && n.bend.z < n.tip.z
+            assert n.radius >= chord * 0.005 && n.radius <= chord * 0.007
+            assert n.tone >= 0.0 && n.tone < 1.0
+        }
+    }
+}
+
+test "pine radial sectors and seed variation" {
+    let seen: u64 = 0
+    let sum_x: f64 = 0.0
+    let sum_y: f64 = 0.0
+    let varied = false
+    for i in 0..301 {
+        let n = pine_needle(12, i, 301, 0.12, 0.001, 0.04)
+        let p = pine_needle(13, i, 301, 0.12, 0.001, 0.04)
+        if !pine_close(n.tip.x, p.tip.x) { varied = true }
+        let dx = n.tip.x - n.root.x
+        let dy = n.tip.y - n.root.y
+        sum_x += dx
+        sum_y += dy
+        if dx >= 0.0 && dy >= 0.0 { seen = seen | 1 }
+        if dx < 0.0 && dy >= 0.0 { seen = seen | 2 }
+        if dx < 0.0 && dy < 0.0 { seen = seen | 4 }
+        if dx >= 0.0 && dy < 0.0 { seen = seen | 8 }
+    }
+    assert seen == 15 && varied
+    assert sum_x < 0.3 && sum_x > -0.3 && sum_y < 0.3 && sum_y > -0.3
+}
+
+// Frozen original Python math-oracle fixtures; absolute tolerance 1e-9 m.
+test "pine differential fixture vectors" {
+    let n0 = pine_needle(0, 0, 1, 0.16, 0.002, 0.047)
+    assert pine_close(n0.root.x, 0.0017145179097155)
+    assert pine_close(n0.root.y, -0.0001369188559551)
+    assert pine_close(n0.root.z, 0.0320027097910655)
+    assert pine_close(n0.bend.x, 0.0223979725517249)
+    assert pine_close(n0.bend.y, -0.0017886688497793)
+    assert pine_close(n0.bend.z, 0.0384930316903006)
+    assert pine_close(n0.tip.x, 0.0380012804395566)
+    assert pine_close(n0.tip.y, -0.0030347258626642)
+    assert pine_close(n0.tip.z, 0.0482285145391533)
+    assert pine_close(n0.radius, 0.0002181175182061)
+    assert pine_close(n0.tone, 0.7017095157418910)
+    let n1 = pine_needle(123, 56, 100, 0.2, 0.003, 0.03)
+    assert pine_close(n1.root.x, -0.0013739319390898)
+    assert pine_close(n1.root.y, 0.0011842638532206)
+    assert pine_close(n1.root.z, 0.1129635681866499)
+    assert pine_close(n1.bend.x, -0.0106975924725167)
+    assert pine_close(n1.bend.y, 0.0092208148899125)
+    assert pine_close(n1.bend.z, 0.1179981126120617)
+    assert pine_close(n1.tip.x, -0.0177312311205406)
+    assert pine_close(n1.tip.y, 0.0152834761982942)
+    assert pine_close(n1.tip.z, 0.1255499292501793)
+    assert pine_close(n1.radius, 0.0001583775526291)
+    assert pine_close(n1.tone, 0.8739836001181899)
+    let n2 = pine_needle(1000000000, 99999, 100000, 1.0, 0.01, 0.2)
+    assert pine_close(n2.root.x, 0.0008418834594688)
+    assert pine_close(n2.root.y, 0.0028795011499707)
+    assert pine_close(n2.root.z, 0.9999929850095663)
+    assert pine_close(n2.bend.x, 0.0217243312581885)
+    assert pine_close(n2.bend.y, 0.0743039147957230)
+    assert pine_close(n2.bend.z, 1.0334464700312651)
+    assert pine_close(n2.tip.x, 0.0374777567905561)
+    assert pine_close(n2.tip.y, 0.1281854900021677)
+    assert pine_close(n2.tip.z, 1.0836266975638134)
+    assert pine_close(n2.radius, 0.0009573010994832)
+    assert pine_close(n2.tone, 0.8491807649141088)
+    let n3 = pine_needle(17, 48, 49, 0.1, 0.001, 0.025)
+    assert pine_close(n3.root.x, -0.0001325694069837)
+    assert pine_close(n3.root.y, 0.0002756923467875)
+    assert pine_close(n3.root.z, 0.0991557167035074)
+    assert pine_close(n3.bend.x, -0.0051996197986250)
+    assert pine_close(n3.bend.y, 0.0108131688698180)
+    assert pine_close(n3.bend.z, 0.1039461806295583)
+    assert pine_close(n3.tip.x, -0.0090221314975825)
+    assert pine_close(n3.tip.y, 0.0187624932643848)
+    assert pine_close(n3.tip.z, 0.1111318765186345)
+    assert pine_close(n3.radius, 0.0001317648812181)
+    assert pine_close(n3.tone, 0.0872827168029187)
+}

@@ -15,3 +15,9 @@ Raw measurements are illustrative of the tested host only. Reproduce on your har
 ## V0.3 historical recovery
 
 79 Python tests pass; the migrated mesh topology audit passes 22 fresh Node assertions, including invalid geometry, orientation and bounded input. The original spatial-pair module passes exact differential tests: sparse 512-box fixture 17.68× median improvement; dense fixture 0.637× (rejected). See [historical performance and raw trial timings](../docs/HISTORY-PERFORMANCE.md) and [scope of archive recovery](../docs/HISTORY-INDEX.md).
+
+## V0.4 pine/detail lane
+
+92 Python core tests, 7 separate Python Blood reference tests, 9 actual Blood VM tests, compiler check and zero lint findings passed. Node regressions also passed. Blender 4.3.2 instantiated six combinations of object/UV bark, twig and needle materials and rejected unsupported coordinate modes. The scope is shader graph construction, not runtime baking. The branch capsule measurements are in pine-branch-audit.json; sparse baseline render timing is in pine-sparse-baseline.json. See [pine proof and limitations](../docs/PINE-LOOKDEV.md).
+
+The dense intermediate candidate and current close-up are recorded in pine-dense-candidate.json and pine-candidate-receipt.json. Current setup 6.404 s, render 65.024 s, 28,720 needles and 871,248 triangles; 960×648 at 40 samples. Photo-level HOLD, no 4K or runtime claim.

@@ -1,0 +1,49 @@
+// Original engine-neutral pine shoot: local +Z twig; coordinates in metres.
+// No external dependencies, allocated geometry, asset source, or renderer.
+namespace forge_geometry
+
+@derive(Copy)
+pub struct PinePoint { x: f64, y: f64, z: f64 }
+
+pub struct PineNeedle {
+    root: PinePoint,
+    bend: PinePoint,
+    tip: PinePoint,
+    radius: f64,
+    tone: f64,
+}
+
+// Bounded integer mixing with a fixed modulus; deterministic in seed/index.
+// This is a visual variation hash, not cryptography.
+priv fn pine_noise(seed: u64, index: u64, channel: u64) -> f64 {
+    let m: u64 = 2147483647
+    let v = (seed + 1 + index * 104729 + channel * 8191) % m
+    let h = (v * v + v * 48271 + 12345) % m
+    h.to_f64() / 2147483647.0
+}
+
+// Length and radius are positive metres. Every needle belongs to a unique
+// axial slot. The root follows a tapered cylinder; golden-angle divergence
+// plus bounded, seed-dependent jitter prevents identical radial ranks.
+// Three points approximate a curved centreline; the renderer owns topology.
+pub fn pine_needle(seed: u64, index: u64, count: u64, shoot_length: f64, twig_radius: f64, needle_length: f64) -> PineNeedle {
+    assert seed <= 1000000000 && count > 0 && count <= 100000 && index < count
+    assert shoot_length > 0.0 && shoot_length <= 10.0
+    assert twig_radius > 0.0 && twig_radius < shoot_length
+    assert needle_length > 0.0 && needle_length <= 1.0
+    let axial = (index.to_f64() + 0.2 + 0.6 * pine_noise(seed, index, 0)) / count.to_f64()
+    let angle = index.to_f64() * 2.399963229728653 + (pine_noise(seed, index, 1) - 0.5) * 0.28
+    let (s, c) = std.f64.sin_cos(angle)
+    let r = twig_radius * (1.0 - 0.7 * axial)
+    let len = needle_length * (0.7 + 0.3 * pine_noise(seed, index, 2))
+    let radial = len * (0.78 + 0.16 * pine_noise(seed, index, 3))
+    let rise = std.f64.sqrt(len * len - radial * radial)
+    let z = shoot_length * axial
+    PineNeedle {
+        root: PinePoint { x: r * c, y: r * s, z: z },
+        bend: PinePoint { x: (r + 0.57 * radial) * c, y: (r + 0.57 * radial) * s, z: z + 0.4 * rise },
+        tip: PinePoint { x: (r + radial) * c, y: (r + radial) * s, z: z + rise },
+        radius: len * (0.005 + 0.002 * pine_noise(seed, index, 4)),
+        tone: pine_noise(seed, index, 5),
+    }
+}
