@@ -115,6 +115,8 @@ These commands screen or test the included tooling. The texture diagnostic is de
 
 ## F. Evidence gate: fail closed
 
+For production 3D, a local Blender open/import, before/after audit with any cleanup on a separate copy, actual CPU render and export/reimport checks are mandatory. See [agent quickstart](AGENT-QUICKSTART.md). A separate independent visual review is required; the Blender receipt cannot alone prove fidelity, rig correctness or target runtime performance.
+
 Resolve every **mandatory** gate. Score each as PASS, FAIL, HOLD (missing/unverified), or N/A (explicitly inapplicable with justification).
 
 | Gate | Mandatory evidence |

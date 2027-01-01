@@ -1,0 +1,7 @@
+{
+  "status": "PASS_LIMITED",
+  "compact": {"zip_count":13,"unique_files":1680,"manifest_hashes_verified":1679,"uncompressed_bytes":393164445,"verified_reconstructed_assets":8,"python_files_static_syntax_pass":141},
+  "full": {"zip_count":4,"unique_files":1963,"uncompressed_bytes":1000393144,"crc_pass":true,"legacy_manifest_entries":169,"legacy_present_hash_match":165,"legacy_missing":4},
+  "scope": "Archive integrity only. No imported installers, executable binaries, scripts or private projects executed. Public redistribution of original assets/code is not admitted without license and personal-reference review.",
+  "independent_review": ["No unsafe zip paths, symlinks, encrypted entries, duplicate/case-colliding paths in the compact and full editions", "Eight supplied prebuilt executables held; rebuild audited source", "Imported installer and source assembly routines held; reviewed local tools used instead", "Original package not a verified AAA result"]
+}

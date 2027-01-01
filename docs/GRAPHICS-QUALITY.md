@@ -15,6 +15,10 @@ Use the project’s chosen visual language: realistic, stylized, pixel art, low-
 | Export | GLB container check, full validator, reimport in target engine; FBX when target requires it | File hash, textures/materials, transform/rig/clip review |
 | Visual gate | Review wide shot, macro detail, alternate light, wireframe; compare with baseline | Actual renders, independent review, reject if quality regresses |
 
+## Required local 3D quality gate
+
+For 3D production work, verify the actual candidate in local Blender with auto-execution disabled, geometry/material/scale inspection, carefully scoped cleanup only on a preserved copy, actual CPU render and export reimport. Follow [the agent quickstart](AGENT-QUICKSTART.md) and retain receipts. This does not mandate Blender as the gameplay engine or prove target-device frame rate, rig correctness or visual fidelity without separate checks.
+
 ## Mesh and material handoff
 
 Generate/edit physically scaled meshes and textures in a source layer. Keep original high quality and create game/mobile tiers independently; store decimation/LOD error, silhouette, payload size and texture resolution. Texture bake procedural shaders before GLB export if the destination cannot evaluate them. Verify every tier in the receiving renderer, not simply in Blender. Alpha-heavy foliage can be slower than higher triangle opaque meshes. Measure draw calls, GPU and CPU times, and 95th percentile stalls separately.

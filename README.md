@@ -2,7 +2,7 @@
 
 Open, portable game-development toolkit: CPU-first procedural worlds, graphics workflows, Blood primitives, asset verification, agent handoffs and evidence-driven improvement.
 
-This is the **V0.4 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The default path uses Python's standard library; optional Node, Blood, Godot and Blender lanes execute actual work when installed.
+This is the **V0.5 foundation**, not a complete engine or a photorealistic AAA game. Procedural chunks are an optional lane, never a requirement. Keep hand-authored levels, existing mechanics, engines and chosen art styles unless a change is explicitly requested. It contains working standalone tools and an original Godot playground. The base toolkit uses Python's standard library; optional Node, Blood and Godot lanes execute actual work when installed. Blender is required for production 3D validation, and optional when unrelated to the task.
 
 ## Quick start
 
@@ -32,8 +32,19 @@ Python 3.12+ recommended. Node 20+ runs the migrated CPU-render/isosurface regre
 | `examples/room_lookdev.py` | Matched-camera authored room basic/detail render study |
 | `tools/pine_geometry.py`, `tools/pine_quality.py` | Optional real needle-and-twig geometry, three LODs and approximate two-view quantitative checks |
 | `examples/pine_lookdev.py` | Editable Blender CPU pine close-up, layered materials and actual render receipts |
+| `tools/blender_gate.py` | Required local proof for 3D production: actual Blender audit and CPU render; optional exact-duplicate cleanup on a copy |
 | `tools/intake_check.py` | Local review of staged contributions and ZIPs, hashes, provenance and common hazard checks |
 | `skills/game-forge/`, `AGENTS.md`, `CLAUDE.md` | Agent-compatible reproducible workflow and quality rules |
+
+## Equip any coding agent (including Claude or Codex)
+
+Start with [the universal agent quickstart](docs/AGENT-QUICKSTART.md), [agent bootstrap skill](skills/agent-bootstrap/SKILL.md), and [local Blender gate](docs/BLENDER-LOCAL-GATE.md). For actual 3D production assets/scenes, **local Blender QA, copy-only cleanup when needed, and actual CPU-render evidence are mandatory**. The target game engine does not change.
+
+```sh
+python3 tools/blender_gate.py --input path/to/reviewed_asset.glb --out build/blender-gate --samples 16 --width 640 --height 480
+```
+
+The Blender gate is a real candidate import/audit/render proof, not a full production, visual, rig, or target-engine certification by itself. Review the receipts and actual image, verify export/reimport separately, and run the actual engine when required. If Blender is not available on the authorized host, follow the approved local installation path in the quickstart or label the 3D gate HOLD. Never run unreviewed imported scripts. For pure 2D/nongeometry tasks Blender can be N/A.
 
 ## Blood setup (optional, verified pin)
 
@@ -79,7 +90,11 @@ WASD movement, Q/E orbit, space jump in Godot terrain demo. The demo deliberatel
 
 Same composition and furniture anchors; the detail variant adds edge bevels, textile relief, plank joints, small props, frame and drawer pull geometry and a warm supplemental light. This is a stylized illustrative 3D study, not photoreal or automatic improvement of an arbitrary scene.
 
-## Initial evidence
+## V0.5 verification evidence
+
+The integrated suite passed 112 Python unit tests (plus 7 independent Blood reference cases), 9 Blood VM checks, 60,096 Node isosurface checks, 41 software rasterizer checks and 22 topology checks. The local Blender gate includes actual Cycles CPU renders. The imported compact archive was independently restored and verified (1,680 files, 8 reconstructed large assets), without executing imported scripts. The original archives and private reference assets are not redistributed here. See [intake receipt](evidence/claude-intake-initial.json).
+
+## Earlier baseline evidence
 
 79 core Python tests + 7 Blood Python reference tests, 6 genuine Blood VM tests, 60,096 terrain, 41 CPU rasterizer and 22 mesh topology assertions, Godot headless scene smoke, Blender Cycles CPU render and GLB reimport passed. The 64-cell terrain benchmark measured 6.115× faster median generation on the same exact grid. This is not an overall game FPS multiplier.
 

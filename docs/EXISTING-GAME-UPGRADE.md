@@ -57,6 +57,8 @@ python3 tools/doctor.py
 python3 tools/verify.py
 ```
 
+For a production 3D asset or scene, the mandatory local Blender gate is in [agent quickstart](AGENT-QUICKSTART.md). Audit and carefully clean only a copy, render the actual candidate on CPU, then reimport into the target engine. Maintain authored scale/layout and do not replace the engine. Blender is N/A only for truly inapplicable nongeometry/2D work.
+
 For an existing GLB asset (replace the path with the actual asset):
 
 ```sh

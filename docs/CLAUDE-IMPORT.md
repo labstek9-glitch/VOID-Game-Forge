@@ -1,6 +1,6 @@
 # Importing a game-development workflow from Claude Code
 
-The goal is to preserve useful, reproducible engineering work, not entire conversations or service internals. You do not need to connect Claude to GitHub to contribute.
+The goal is to preserve useful, reproducible engineering work, not entire conversations or service internals. Stage and retain exact authorized archives privately; publish audited rights-cleared reusable subsets only. For production 3D run the actual candidate through local Blender verification and CPU render per [agent quickstart](AGENT-QUICKSTART.md). You do not need to connect Claude to GitHub to contribute.
 
 ## Start here
 
@@ -45,3 +45,28 @@ Only if you personally want Claude to push changes from its host:
 - Create a pull request with scoped changes, manifest, license evidence, test outputs and measured benchmark comparisons; review it before merge. See [GitHub CLI authentication](https://cli.github.com/manual/gh_auth_login) and [creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
 If Claude cannot access GitHub, use the download/upload workflow above. The coordinator can perform the public-repo contribution after review, while Claude stays disconnected.
+
+## Restore an authorized 13-part compact Forge export
+
+When you already have all parts in a private local directory, the separate
+standard-library restore helper reconstructs the compact tree without running the
+exported installer, executable, or Python scripts. This is not the public
+contribution intake gate.
+
+```sh
+python3 tools/claude_restore.py --assemble --out /path/to/new-private-restore /path/to/archives/VOID_FORGE_*of_13.zip
+```
+
+The new destination must not exist. All entries and declared manifest hashes are
+verified; split XZ worlds are streamed under explicit size and memory ceilings
+and verified against their expected byte counts and SHA-256. On failure the
+staging directory is discarded. The receipt proves integrity only; private
+character, user/reference images, uncertain assets, bundled executables and
+scripts still require individual review before public release or execution.
+Use the actual local Blender gate on a reviewed output; do not run imported
+scripts or blindly merge the restored tree into an existing game repo.
+
+Initial imported compact edition: 13 ZIPs, 1,680 files, 1,679 manifest hashes;
+all eight split assets independently reconstructed. The older full-resolution
+edition is preserved separately; its older manifest references four files which
+were absent. Compact and full-resolution are not interchangeable.

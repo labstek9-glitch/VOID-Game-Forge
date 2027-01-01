@@ -1,0 +1,130 @@
+{
+  "status": "PASS_LIMITED",
+  "tests": {
+    "pure_python": 9,
+    "actual_blender": 4,
+    "total_passed": 13,
+    "final_suite_seconds": 7.986
+  },
+  "fixtures": [
+    {
+      "fixture": "glb-proof-v2",
+      "status": "PASS",
+      "source_unchanged": true,
+      "source_sha256": "0efaaf1d821a498fe04b4e09b00211f4a6ca9c47d3f0acabbc286b8506273464",
+      "engine": "Blender Cycles CPU",
+      "blender_version": "4.3.2",
+      "resolution": [
+        320,
+        240
+      ],
+      "samples": 4,
+      "threads": 2,
+      "wall_seconds": 1.6702258519999305,
+      "cpu_render_seconds": 0.22743265300005078,
+      "geometry": {
+        "mesh_objects": 2,
+        "vertices": 48,
+        "polygons": 24,
+        "triangles": 24,
+        "degenerate_polygons": 0,
+        "empty_meshes": 0,
+        "missing_material_objects": 0,
+        "missing_face_materials": 0,
+        "hidden_mesh_objects": 0
+      },
+      "longest_metres": 2.0,
+      "removed_exact_duplicates": 1,
+      "proof_sha256": "695f5723dfd2fd5edd88826a03839e7ea1d2ec9491aac1d91a971a00dbf9deb2",
+      "proof_pixel_smoke": {
+        "downsample_grid": [
+          32,
+          32
+        ],
+        "mean_rgb_channel_span": 0.26666667064030963
+      }
+    },
+    {
+      "fixture": "blend-proof-v2",
+      "status": "PASS",
+      "source_unchanged": true,
+      "source_sha256": "92fd193aeed8086aae5e833eb3ee0ceea257ebb420e7713d914150286a6190a2",
+      "engine": "Blender Cycles CPU",
+      "blender_version": "4.3.2",
+      "resolution": [
+        320,
+        240
+      ],
+      "samples": 4,
+      "threads": 2,
+      "wall_seconds": 1.5689400969999951,
+      "cpu_render_seconds": 0.3158544229997915,
+      "geometry": {
+        "mesh_objects": 2,
+        "vertices": 16,
+        "polygons": 12,
+        "triangles": 24,
+        "degenerate_polygons": 0,
+        "empty_meshes": 0,
+        "missing_material_objects": 0,
+        "missing_face_materials": 0,
+        "hidden_mesh_objects": 0
+      },
+      "longest_metres": 2.0,
+      "removed_exact_duplicates": 0,
+      "proof_sha256": "e9e34dec74b700b5103a92c4e1a88d6c7c919790a75a712d519b09e3f0b6d745",
+      "proof_pixel_smoke": {
+        "downsample_grid": [
+          32,
+          32
+        ],
+        "mean_rgb_channel_span": 0.4143791198730469
+      }
+    },
+    {
+      "fixture": "real-study",
+      "status": "PASS",
+      "source_unchanged": true,
+      "source_sha256": "425aa5946b1a88daae561229cc4fbdb02ec83964a403b43bbe830f8b3343aad0",
+      "engine": "Blender Cycles CPU",
+      "blender_version": "4.3.2",
+      "resolution": [
+        480,
+        320
+      ],
+      "samples": 8,
+      "threads": 2,
+      "wall_seconds": 2.223805506999952,
+      "cpu_render_seconds": 0.42350822499997776,
+      "geometry": {
+        "mesh_objects": 32,
+        "vertices": 51495,
+        "polygons": 58736,
+        "triangles": 58736,
+        "degenerate_polygons": 0,
+        "empty_meshes": 0,
+        "missing_material_objects": 0,
+        "missing_face_materials": 0,
+        "hidden_mesh_objects": 0
+      },
+      "longest_metres": 16.0,
+      "removed_exact_duplicates": 0,
+      "proof_sha256": "ec2d3c3c92a27288fdf912de04f1676b83e5d8f2790e80a2be71fb7feb7ce12c",
+      "proof_pixel_smoke": {
+        "downsample_grid": [
+          32,
+          32
+        ],
+        "mean_rgb_channel_span": 0.3816993832588196
+      }
+    }
+  ],
+  "note": "The recorded render fixtures preceded the final explicit OSL-disable one-line hardening; all 13 tests including four Blender native tests were rerun and passed afterwards. No whole-game FPS, photoreal quality or portable hardware claim.",
+  "source_sha256": {
+    "tools/blender_gate.py": "103e91dd324ea50f487158220aa3e22b3cfbfa49e7ec87323830be729eb7d668",
+    "tools/blender_gate_worker.py": "1d58ae748e99a8644984a84872ba23efdd0654aef824e16430d7038aced39323",
+    "tests/test_blender_gate.py": "4bf6a156f862c4afb4eba4238cab4335d19d691c4bd61ddb831c8f683716e163",
+    "tests/blender_gate_fixture.py": "83ff52aad8d19c6a0254a0f659f192dee4dbf475df5c87a04db5ddf55a9eac1e",
+    "docs/BLENDER-LOCAL-GATE.md": "ba53b75dbe9d291a2209fc735be33f16c98b8aecab63d41a2eaf8ec9381fa2a1"
+  }
+}
